@@ -1,4 +1,4 @@
-"""Command line: `pnplo study`, `pnplo analyze`."""
+"""Command line: `pnplo download`, `pnplo study`, `pnplo analyze`."""
 
 from __future__ import annotations
 
@@ -9,6 +9,9 @@ from pathlib import Path
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="pnplo", description="Pedestrian vs look-alike study")
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    d = sub.add_parser("download", help="download the dataset from Kaggle")
+    d.add_argument("--data-dir", type=Path, default=Path("data"))
 
     s = sub.add_parser("study", help="train and evaluate every model (resumable)")
     s.add_argument("--data-dir", type=Path, default=Path("data"))
@@ -26,7 +29,11 @@ def main(argv: list[str] | None = None) -> None:
                    help="needed only for the example-errors figure")
 
     args = p.parse_args(argv)
-    if args.cmd == "study":
+    if args.cmd == "download":
+        from .download import download
+
+        download(args.data_dir)
+    elif args.cmd == "study":
         from .study import run_study
 
         run_study(args.data_dir, args.runs_dir, size=args.size, epochs=args.epochs,

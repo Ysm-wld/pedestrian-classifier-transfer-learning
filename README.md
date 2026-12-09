@@ -206,7 +206,7 @@ cd pedestrian-classifier-transfer-learning
 uv sync --extra download
 
 # 1. Data: needs a Kaggle API token in ~/.kaggle/kaggle.json (Kaggle → Settings → API)
-uv run python scripts/download_data.py        # → data/Train, data/Val, data/Test
+uv run pnplo download                         # → data/Train, data/Val, data/Test
 
 # 2. Study: resumable, and finished runs are skipped
 uv run pnplo study --data-dir data            # all models, 3 seeds, plus the course-protocol runs
@@ -233,8 +233,8 @@ src/pnplo/
   metrics.py      accuracy, false-pedestrian / miss rates, bootstrap CIs, McNemar test
   study.py        the full, resumable study
   analyze.py      runs/ → results/ (tables, significance tests, figures)
-  cli.py          `pnplo study`, `pnplo analyze`
-scripts/download_data.py   Kaggle download
+  download.py     dataset download from Kaggle
+  cli.py          `pnplo download`, `pnplo study`, `pnplo analyze`
 tests/                     parsing, cropping, metrics and model-wiring tests (CI on every push)
 original/                  the 2024 course notebook, as submitted
 results/                   every number and figure in this README
@@ -257,7 +257,7 @@ results/                   every number and figure in this README
   Detection", *Electronic Systems and Intelligent Computing* (ESIC 2020), Springer LNEE 686,
   [doi:10.1007/978-981-15-7031-5_103](https://doi.org/10.1007/978-981-15-7031-5_103). It is
   distributed through [Kaggle](https://www.kaggle.com/datasets/karthika95/pedestrian-detection)
-  with no stated licence, so the images are **not** included here. The download script fetches
+  with no stated licence, so the images are **not** included here. `pnplo download` fetches
   them from Kaggle.
 - **Course notebook.** Its data loading and its untrained-CNN + random-forest pipeline were
   adapted from the Kaggle notebook
