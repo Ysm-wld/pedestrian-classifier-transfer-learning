@@ -1,0 +1,11 @@
+a,b,only_a_correct,only_b_correct,p_value
+hog_svm,vgg16_linear_probe,33,136,4.713603440235691e-16
+hog_svm,small_cnn,88,117,0.050246265652367825
+hog_svm,mobilenetv2_finetune,23,148,1.4814257246694026e-23
+hog_svm,vgg16_finetune,20,149,1.4188905501747317e-25
+vgg16_linear_probe,small_cnn,108,34,3.56672340077316e-10
+vgg16_linear_probe,mobilenetv2_finetune,24,46,0.011526409654363478
+vgg16_linear_probe,vgg16_finetune,21,47,0.0021862431776861714
+small_cnn,mobilenetv2_finetune,22,118,4.4887920120309275e-17
+small_cnn,vgg16_finetune,17,117,1.5115278183336548e-19
+mobilenetv2_finetune,vgg16_finetune,21,25,0.6587380770236564

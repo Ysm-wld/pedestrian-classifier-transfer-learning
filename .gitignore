@@ -1,0 +1,30 @@
+# data and generated artefacts (the dataset may not be redistributed; see README)
+data/
+runs/
+_smoke/
+*.npz
+*.keras
+*.h5
+
+# credentials
+kaggle.json
+.env
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# shows dataset images, which may not be redistributed
+results/errors.png
