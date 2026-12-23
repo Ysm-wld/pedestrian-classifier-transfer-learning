@@ -11,6 +11,8 @@ augmentation and training budget, and each trained network is run with three see
 ![TensorFlow](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-2.20%20%2F%203-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+![Test accuracy against CPU latency per crop for the five models](results/accuracy_vs_latency.png)
+
 ## At a glance
 
 | | |
@@ -22,20 +24,7 @@ augmentation and training budget, and each trained network is run with three see
 | **Course result, re-checked** | The original 91.76 % holds up under a clean protocol (see [below](#the-course-version-and-what-changed)) |
 | **My role** | Solo project: the original course model, and this rebuild into a reproducible study |
 
-### Skills demonstrated
-
-- **Deep learning and computer vision:** CNNs, transfer learning and fine-tuning (VGG16,
-  MobileNetV2), data augmentation, classical HOG features with SVMs. TensorFlow/Keras 3 and
-  scikit-learn.
-- **Experimental design:** fixed train/validation/test splits with no test-set tuning, matched
-  training budgets, multiple seeds, and a controlled re-run that checks whether the original
-  protocol inflated its score.
-- **Statistics:** bootstrap confidence intervals, paired McNemar significance tests, and error
-  rates chosen for the real-world cost (false pedestrians and missed people).
-- **Deployment awareness:** CPU latency and parameter counts measured next to accuracy, to
-  compare server-sized and edge-sized models.
-- **ML engineering:** an installable Python package with a CLI and resumable experiment runs,
-  plus unit tests, linting and GitHub Actions CI. Results are regenerated from saved predictions.
+**Contents:** [Overview](#overview) · [Results](#results) · [Course version, re-checked](#the-course-version-and-what-changed) · [Run it](#run-it) · [Limitations](#limitations)
 
 ---
 
@@ -147,8 +136,6 @@ over test crops.</sub>
 | MobileNetV2 fine-tuned vs VGG16 frozen + logistic regression | 46 | 24 | 0.012 |
 | Small CNN vs HOG + SVM | 117 | 88 | 0.050, borderline |
 | VGG16 frozen + logistic regression vs small CNN | 108 | 34 | < 10⁻⁹ |
-
-![Accuracy against CPU latency](results/accuracy_vs_latency.png)
 
 ![Training curves, seed 0](results/training_curves.png)
 
